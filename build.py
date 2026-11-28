@@ -220,7 +220,7 @@ write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Respond
 <p>I'm a licensed clinical social worker (LCSW) in California, and I've been a clinician for 15 years. I've spent much of that time with the people who run toward, stand watch over, and answer the call for everyone else: military members and veterans, police officers, 911 dispatchers, firefighters, EMS and other first responders.</p>
 <h2>Experience you can trust</h2>
 <ul class="check"><li><strong>Veterans:</strong> I worked for the VA, treating veterans</li>
-<li><strong>Law enforcement:</strong> I've worked with law enforcement in crisis co-response and with a local sheriff's department</li>
+<li><strong>Law enforcement:</strong> I've worked with law enforcement in crisis co-response, and I've worked with the Los Angeles County Sheriff's Department as a clinician</li>
 <li><strong>Paramedics and EMS:</strong> I've provided resilience training for paramedics</li></ul>
 <p>That experience means I understand the culture, the humor, the pressure to never look shaken, and why most people in your line of work wait too long to ask for help.</p>
 <h2>My approach</h2>
