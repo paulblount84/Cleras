@@ -230,8 +230,9 @@ pages.append(("/about.html", "0.7"))
 # ---------- FAQ ----------
 FAQ = [
  ("Where do you see clients?", "Sessions are held by secure telehealth video for adults who are physically located in California at the time of the session."),
- ("How much does therapy cost?", "Fees are shared during your free consultation so there are no surprises. Ask about current rates, payment options, and whether I can provide a receipt (superbill) you can submit to your insurance for possible out-of-network reimbursement."),
- ("Do you take insurance?", "Please ask during the consult about current insurance and payment options. Some clients also have confidential benefits through an employee assistance program (EAP), Military OneSource or similar resources."),
+ ("How much does therapy cost?", "Individual therapy sessions are $200 for a 50-minute session. The initial assessment is $275. A second-opinion consultation with a full clinical report and care plan is $750."),
+ ("Can I use insurance?", "I can provide a superbill (an itemized receipt) after each session that you can submit to your insurance company for possible out-of-network reimbursement. Reimbursement depends on your plan, so it's worth calling your insurer to ask about out-of-network mental health benefits. Some clients also have confidential support through an employee assistance program (EAP) or Military OneSource."),
+ ("What is a second-opinion consultation?", "If you're in treatment or have a diagnosis and want a fresh, independent look, I'll review your history and provide a full clinical report with a recommended care plan for $750."),
  ("Is what I say confidential?", "Yes, within the limits of the law. In California, exceptions include imminent risk of serious harm to yourself or others, and suspected abuse of a child, elder or dependent adult. I explain all of this before we begin."),
  ("Will my employer or command know?", "Private therapy is not reported to your employer or command by me. I don't share information without your written consent, except where the law requires it."),
  ("How long does therapy take?", "It varies. Some people find relief in a few sessions focused on a specific event; others prefer longer-term work. We'll check in regularly and adjust."),
@@ -241,7 +242,15 @@ FAQ = [
 write("faq.html", head("FAQ & Fees | Paul Blount, LCSW", "Answers about fees, insurance, confidentiality, telehealth and getting started with therapy for first responders and military in California.", "/faq.html",
     jsonld(business(), crumbs("FAQ", "/faq.html"), faq_ld(FAQ))) + header("faq.html") + f"""
 <section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › FAQ</div><h1>FAQ, fees and what to expect</h1></div></section>
-<section class="s"><div class="wrap narrow">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)}</div></section>
+<section class="s"><div class="wrap narrow"><h2>Fees</h2>
+<div class="grid" style="margin-bottom:36px">
+<div class="card"><h3>Free consultation</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$0</strong></p><p>15 minutes to see if we're a good fit.</p></div>
+<div class="card"><h3>Initial assessment</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$275</strong></p><p>Your first session: history, goals and a plan.</p></div>
+<div class="card"><h3>Therapy session</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$200</strong></p><p>50 minutes, by secure video.</p></div>
+<div class="card"><h3>Second-opinion consultation</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$750</strong></p><p>Full clinical report and care plan.</p></div></div>
+<p class="note" style="margin-bottom:32px">A superbill is available for out-of-network insurance reimbursement. Reimbursement is determined by your insurer.</p>
+<h2>Common questions</h2>
+{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)}</div></section>
 {cta_band("Still have questions? Ask me directly.")}""" + footer())
 pages.append(("/faq.html", "0.7"))
 
