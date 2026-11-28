@@ -211,17 +211,23 @@ for fn, p in SP.items():
     pages.append((path, "0.9"))
 
 # ---------- ABOUT ----------
-write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Responders", "Meet Paul Blount, LCSW, a California-licensed clinical social worker providing therapy for military, police, dispatchers, fire and EMS.", "/about.html",
+write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Responders", "Meet Paul Blount, LCSW: 15 years as a clinician, with VA, law enforcement crisis co-response, sheriff's department and paramedic resilience training experience.", "/about.html",
     jsonld(business(), crumbs("About", "/about.html"))) + header("about.html") + f"""
 <section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › About</div><h1>About Paul Blount, LCSW</h1>
 <p>A therapist who gets why you don't just "talk it out."</p></div></section>
 <section class="s"><div class="wrap two"><div>
+<h2>15 years working with people who serve</h2>
+<p>I'm a licensed clinical social worker (LCSW) in California, and I've been a clinician for 15 years. I've spent much of that time with the people who run toward, stand watch over, and answer the call for everyone else: military members and veterans, police officers, 911 dispatchers, firefighters, EMS and other first responders.</p>
+<h2>Experience you can trust</h2>
+<ul class="check"><li><strong>Veterans:</strong> I worked for the VA, treating veterans</li>
+<li><strong>Law enforcement:</strong> I've worked with law enforcement in crisis co-response and with a local sheriff's department</li>
+<li><strong>Paramedics and EMS:</strong> I've provided resilience training for paramedics</li></ul>
+<p>That experience means I understand the culture, the humor, the pressure to never look shaken, and why most people in your line of work wait too long to ask for help.</p>
 <h2>My approach</h2>
-<p>I'm a licensed clinical social worker (LCSW) in California, in private practice, focused on the people who run toward, stand watch over, and answer the call for everyone else: military members and veterans, police officers, 911 dispatchers, firefighters, EMS and other first responders.</p>
 <p>My style is warm, direct and collaborative. You won't be lectured or handed worksheets for the sake of it. We figure out what's hurting, what's helped before, and what would make the next few months noticeably better.</p>
 <h2>What to expect</h2>
 <ul class="check"><li>Confidential, judgment-free space</li><li>Clear explanation of privacy and its limits up front</li><li>Evidence-based tools for trauma, stress, sleep and mood</li><li>Pacing that you control</li><li>Secure telehealth across California</li></ul>
-<!-- TODO(Paul): add your story, training, years of experience, modalities (EMDR, CPT, etc.), and any military/first-responder background. -->
+<!-- TODO(Paul): optionally add training/modalities (EMDR, CPT, etc.) and any personal background. -->
 <p><a class="btn" href="{BOOK}">Book a Free Consult</a></p></div>
 <div class="portrait" role="img" aria-label="Photo of Paul Blount, LCSW (to be added)">Add your professional photo:<br>assets/paul.jpg</div></div></section>
 {cta_band()}""" + footer())
