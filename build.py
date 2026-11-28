@@ -17,10 +17,10 @@ CFG = dict(
 # -----------------------------------------------------
 
 OUT = pathlib.Path(__file__).parent
-BOOK = CFG["booking_url"] or "/book.html"
+BOOK = CFG["booking_url"] or "book.html"
 TODAY = datetime.date.today().isoformat()
 
-NAV = [("Home", "/"), ("Who I Help", None), ("About", "/about.html"), ("FAQ & Fees", "/faq.html")]
+NAV = [("Home", "index.html"), ("Who I Help", None), ("Second Opinion", "second-opinion.html"), ("About", "about.html"), ("FAQ & Fees", "faq.html")]
 SPECS = [
     ("military.html", "Military & Veterans", "🎖️", "Active duty, Guard, Reserve, veterans and military families."),
     ("law-enforcement.html", "Police & Law Enforcement", "🛡️", "Officers, deputies, agents and corrections staff."),
@@ -44,15 +44,15 @@ def head(title, desc, path, extra=""):
 <meta property="og:site_name" content="{e(CFG['name'])}"><meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#14263d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314263d'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%23e8b17a' font-family='Georgia'%3EPB%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="assets/style.css">
 {extra}</head>"""
 
 def header(cur):
     items = []
     for label, href in NAV:
         if href is None:
-            subs = "".join(f'<li><a href="/{h}"{" aria-current=\"page\"" if cur==h else ""}>{e(t)}</a></li>' for h, t, _, _ in SPECS)
-            items.append(f'<li class="has-sub"><a href="/military.html" aria-haspopup="true">{label} ▾</a><ul class="sub">{subs}</ul></li>')
+            subs = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if cur==h else ""}>{e(t)}</a></li>' for h, t, _, _ in SPECS)
+            items.append(f'<li class="has-sub"><a href="military.html" aria-haspopup="true">{label} ▾</a><ul class="sub">{subs}</ul></li>')
         else:
             c = ' aria-current="page"' if (cur == href.strip("/") or (href == "/" and cur == "index.html") or href.endswith(cur)) else ""
             items.append(f'<li><a href="{href}"{c}>{label}</a></li>')
@@ -61,7 +61,7 @@ def header(cur):
 <a class="skip" href="#main">Skip to content</a>
 <div class="crisis">In crisis? Call or text <a href="tel:988">988</a> (Veterans &amp; military: press 1) or call <a href="tel:911">911</a>. This site is not for emergencies.</div>
 <header class="site"><div class="wrap bar">
-<a class="brand" href="/">Paul Blount, LCSW<small>Therapy for those who serve</small></a>
+<a class="brand" href="index.html">Paul Blount, LCSW<small>Therapy for those who serve</small></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
 <nav id="nav" aria-label="Main"><ul>{''.join(items)}</ul></nav></div></header>
 <main id="main">"""
@@ -71,13 +71,13 @@ def footer():
     return f"""</main>
 <footer class="site"><div class="wrap fgrid">
 <div><h3>{e(CFG['name'])}</h3><p>{e(CFG['license_line'])}{(' · '+e(lic)) if lic else ''}<br>Telehealth for adults located in {CFG['region']}.</p></div>
-<div><h3>Who I help</h3><ul>{''.join(f'<li><a href="/{h}">{e(t)}</a></li>' for h,t,_,_ in SPECS)}</ul></div>
+<div><h3>Who I help</h3><ul>{''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h,t,_,_ in SPECS)}</ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:{CFG['phone_tel']}">{e(CFG['phone'])}</a></li><li><a href="mailto:{CFG['email']}">{e(CFG['email'])}</a></li><li><a href="{BOOK}">Book a free consultation</a></li></ul></div>
-<div><h3>Good to know</h3><ul><li><a href="/about.html">About</a></li><li><a href="/faq.html">FAQ &amp; fees</a></li><li><a href="/privacy.html">Privacy &amp; notices</a></li></ul>
+<div><h3>Good to know</h3><ul><li><a href="second-opinion.html">Second opinion</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ &amp; fees</a></li><li><a href="privacy.html">Privacy &amp; notices</a></li></ul>
 <p class="note">If you are in crisis call or text 988 (Veterans: press 1) or call 911.</p></div>
 </div><div class="wrap note" style="margin-top:28px">© {datetime.date.today().year} {e(CFG['name'])}. Content is educational and not a substitute for treatment.</div></footer>
 <div class="sticky"><a class="btn" href="{BOOK}">Book a Free Consult</a></div>
-<script src="/assets/site.js" defer></script></body></html>"""
+<script src="assets/site.js" defer></script></body></html>"""
 
 def jsonld(*objs):
     return "".join(f'<script type="application/ld+json">{json.dumps(o, separators=(",",":"))}</script>\n' for o in objs)
@@ -114,7 +114,7 @@ def write(fn, content): (OUT / fn).write_text(content, encoding="utf-8")
 pages = []  # for sitemap
 
 # ---------- HOME ----------
-cards = "".join(f'<article class="card"><div class="ico" aria-hidden="true">{i}</div><h3><a href="/{h}">{e(t)}</a></h3><p>{e(d)}</p><a class="more" href="/{h}">Learn more →</a></article>' for h, t, i, d in SPECS)
+cards = "".join(f'<article class="card"><div class="ico" aria-hidden="true">{i}</div><h3><a href="{h}">{e(t)}</a></h3><p>{e(d)}</p><a class="more" href="{h}">Learn more →</a></article>' for h, t, i, d in SPECS)
 home_faq = [
  ("Do you only work with first responders and military?", "My practice is focused on military members, veterans, police and corrections officers, 911 dispatchers, firefighters, EMS and other first responders, and their families' concerns that come up around the job."),
  ("Is therapy confidential?", "Yes. Therapy is confidential within the limits of California law, which I explain clearly before we begin. Seeing a therapist does not automatically go to your agency or command."),
@@ -138,7 +138,7 @@ write("index.html", head("Therapist for First Responders & Military in Californi
 <li>Support for moral injury, critical incidents, burnout and career transitions</li>
 <li>Relationship and family stress that follows you home</li>
 <li>Flexible telehealth sessions that fit around shifts and deployments</li></ul>
-<p><a class="btn" href="/about.html">About Paul</a></p></div>
+<p><a class="btn" href="about.html">About Paul</a></p></div>
 <div class="card"><h3>What we might work on</h3><ul class="check">
 <li>Nightmares, flashbacks, startle response</li><li>Anger, irritability, feeling numb</li><li>Insomnia and shift-work exhaustion</li>
 <li>Grief and critical incident stress</li><li>Alcohol or substance use as coping</li><li>Reintegration after deployment or retirement</li></ul></div></div></section>
@@ -146,7 +146,7 @@ write("index.html", head("Therapist for First Responders & Military in Californi
 <ol class="steps"><li><h3>Book a free consult</h3><p>Pick a time or send a request. It takes about a minute.</p></li>
 <li><h3>Talk for 15 minutes</h3><p>Tell me what's going on and ask me anything. No obligation.</p></li>
 <li><h3>Start sessions</h3><p>Secure video sessions from wherever you are in California.</p></li></ol></div></section>
-<section class="s alt"><div class="wrap narrow"><h2>Common questions</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in home_faq)}<p><a href="/faq.html">See all FAQs and fees →</a></p></div></section>
+<section class="s alt"><div class="wrap narrow"><h2>Common questions</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in home_faq)}<p><a href="faq.html">See all FAQs and fees →</a></p></div></section>
 {cta_band()}""" + footer())
 pages.append(("/", "1.0"))
 
@@ -195,9 +195,9 @@ SP = {
 }
 for fn, p in SP.items():
     path = "/" + fn
-    others = "".join(f'<li><a href="/{h}">{e(t)}</a></li>' for h, t, _, _ in SPECS if h != fn)
+    others = "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t, _, _ in SPECS if h != fn)
     write(fn, head(p["title"], p["desc"], path, jsonld(business(), crumbs(p["h1"], path), faq_ld(p["faq"]))) + header(fn) + f"""
-<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › {e(p['h1'])}</div>
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › {e(p['h1'])}</div>
 <h1>{e(p['h1'])}</h1><p>{e(p['lead'])}</p>
 <div class="cta"><a class="btn" href="{BOOK}">Book a Free Consult</a><a class="btn ghost" href="tel:{CFG['phone_tel']}">Call {e(CFG['phone'])}</a></div></div></section>
 <section class="s"><div class="wrap two"><div><h2>What brings people in</h2>
@@ -213,7 +213,7 @@ for fn, p in SP.items():
 # ---------- ABOUT ----------
 write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Responders", "Meet Paul Blount, LCSW, a California-licensed clinical social worker providing therapy for military, police, dispatchers, fire and EMS.", "/about.html",
     jsonld(business(), crumbs("About", "/about.html"))) + header("about.html") + f"""
-<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › About</div><h1>About Paul Blount, LCSW</h1>
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › About</div><h1>About Paul Blount, LCSW</h1>
 <p>A therapist who gets why you don't just "talk it out."</p></div></section>
 <section class="s"><div class="wrap two"><div>
 <h2>My approach</h2>
@@ -227,11 +227,40 @@ write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Respond
 {cta_band()}""" + footer())
 pages.append(("/about.html", "0.7"))
 
+
+# ---------- SECOND OPINION ----------
+SO_FAQ = [
+ ("Who is a second-opinion consultation for?", "Anyone already in treatment, or who has received a diagnosis or treatment recommendation, and wants an independent, fresh perspective. That includes people who feel stuck, aren't improving, or want to be sure the plan fits them."),
+ ("What do I receive?", "A full written clinical report and a care plan with recommendations. We'll also go over it together so you can ask questions."),
+ ("Does this mean I'm switching therapists?", "No. A second opinion is a one-time consultation. You're free to take the report back to your current provider, use it to explore new options, or continue with me if you choose."),
+ ("How much does it cost?", "The second-opinion consultation, including the full clinical report and care plan, is $750."),
+ ("How do I get started?", "Book a free 15-minute consult. We'll confirm it's a good fit and talk through what information to share."),
+]
+write("second-opinion.html", head("Psychotherapy Second Opinion & Care Plan | Paul Blount, LCSW", "Get an independent second opinion from a California LCSW: a full clinical report and care plan for military, police, dispatchers, fire and EMS. $750.", "/second-opinion.html",
+    jsonld(business(), crumbs("Second Opinion", "/second-opinion.html"), faq_ld(SO_FAQ),
+      {"@context":"https://schema.org","@type":"Service","name":"Psychotherapy second-opinion consultation","provider":{"@type":"Psychotherapist","name":CFG["name"]},"areaServed":{"@type":"State","name":"California"},"description":"Independent clinical review with a full written clinical report and care plan.","offers":{"@type":"Offer","price":"750","priceCurrency":"USD"}})) + header("second-opinion.html") + f"""
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › Second opinion</div>
+<h1>Second-opinion consultation with a full clinical report and care plan</h1>
+<p>Not sure your current treatment is the right fit? Get a clear, independent assessment and a written plan you can act on.</p>
+<div class="cta"><a class="btn" href="{BOOK}">Book a Free Consult</a><a class="btn ghost" href="tel:{CFG['phone_tel']}">Call {e(CFG['phone'])}</a></div></div></section>
+<section class="s"><div class="wrap two"><div>
+<h2>When a second opinion helps</h2>
+<ul class="check"><li>You've been in therapy a while and don't feel you're improving</li><li>You were given a diagnosis and want to be sure it fits</li><li>You're weighing a treatment recommendation or a change in approach</li><li>You want an expert view of how work, trauma or service history is affecting you</li><li>You want a written plan to bring to your therapist, doctor or other provider</li></ul>
+<h2 style="margin-top:1.4em">What you receive</h2>
+<ul class="check"><li>An independent clinical review of your history and current concerns</li><li>A full written clinical report</li><li>A care plan with clear recommendations</li><li>A conversation to walk through it and answer your questions</li></ul>
+<p>Military members, veterans, police officers, 911 dispatchers, firefighters and EMS are all welcome, and so is anyone else who wants a careful second look. Sessions are by secure video for adults located in California.</p></div>
+<aside class="card"><h3>Second-opinion consultation</h3><p style="font-size:2rem;margin:.1em 0"><strong>$750</strong></p><p>Includes full clinical report and care plan.</p><a class="btn" href="{BOOK}">Book Now</a>
+<p class="note" style="margin-top:14px">Start with a free 15-minute consult. See also <a href="faq.html">fees &amp; FAQ</a>.</p></aside></div></section>
+<section class="s alt"><div class="wrap narrow"><h2>Questions</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in SO_FAQ)}</div></section>
+{cta_band("Want a fresh set of eyes on your care?")}""" + footer())
+pages.append(("/second-opinion.html", "0.8"))
+
 # ---------- FAQ ----------
 FAQ = [
  ("Where do you see clients?", "Sessions are held by secure telehealth video for adults who are physically located in California at the time of the session."),
- ("How much does therapy cost?", "Fees are shared during your free consultation so there are no surprises. Ask about current rates, payment options, and whether I can provide a receipt (superbill) you can submit to your insurance for possible out-of-network reimbursement."),
- ("Do you take insurance?", "Please ask during the consult about current insurance and payment options. Some clients also have confidential benefits through an employee assistance program (EAP), Military OneSource or similar resources."),
+ ("How much does therapy cost?", "Individual therapy sessions are $200 for a 50-minute session. The initial assessment is $275. A second-opinion consultation with a full clinical report and care plan is $750."),
+ ("Can I use insurance?", "I can provide a superbill (an itemized receipt) after each session that you can submit to your insurance company for possible out-of-network reimbursement. Reimbursement depends on your plan, so it's worth calling your insurer to ask about out-of-network mental health benefits. Some clients also have confidential support through an employee assistance program (EAP) or Military OneSource."),
+ ("What is a second-opinion consultation?", "If you're in treatment or have a diagnosis and want a fresh, independent look, I'll review your history and provide a full clinical report with a recommended care plan for $750."),
  ("Is what I say confidential?", "Yes, within the limits of the law. In California, exceptions include imminent risk of serious harm to yourself or others, and suspected abuse of a child, elder or dependent adult. I explain all of this before we begin."),
  ("Will my employer or command know?", "Private therapy is not reported to your employer or command by me. I don't share information without your written consent, except where the law requires it."),
  ("How long does therapy take?", "It varies. Some people find relief in a few sessions focused on a specific event; others prefer longer-term work. We'll check in regularly and adjust."),
@@ -240,8 +269,16 @@ FAQ = [
 ]
 write("faq.html", head("FAQ & Fees | Paul Blount, LCSW", "Answers about fees, insurance, confidentiality, telehealth and getting started with therapy for first responders and military in California.", "/faq.html",
     jsonld(business(), crumbs("FAQ", "/faq.html"), faq_ld(FAQ))) + header("faq.html") + f"""
-<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › FAQ</div><h1>FAQ, fees and what to expect</h1></div></section>
-<section class="s"><div class="wrap narrow">{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)}</div></section>
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › FAQ</div><h1>FAQ, fees and what to expect</h1></div></section>
+<section class="s"><div class="wrap narrow"><h2>Fees</h2>
+<div class="grid" style="margin-bottom:36px">
+<div class="card"><h3>Free consultation</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$0</strong></p><p>15 minutes to see if we're a good fit.</p></div>
+<div class="card"><h3>Initial assessment</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$275</strong></p><p>Your first session: history, goals and a plan.</p></div>
+<div class="card"><h3>Therapy session</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$200</strong></p><p>50 minutes, by secure video.</p></div>
+<div class="card"><h3>Second-opinion consultation</h3><p style="font-size:1.8rem;margin:.2em 0"><strong>$750</strong></p><p>Full clinical report and care plan.</p></div></div>
+<p class="note" style="margin-bottom:32px">A superbill is available for out-of-network insurance reimbursement. Reimbursement is determined by your insurer.</p>
+<h2>Common questions</h2>
+{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in FAQ)}</div></section>
 {cta_band("Still have questions? Ask me directly.")}""" + footer())
 pages.append(("/faq.html", "0.7"))
 
@@ -249,7 +286,7 @@ pages.append(("/faq.html", "0.7"))
 embed = f'<p><a class="btn" href="{CFG["booking_url"]}">Pick a time online</a></p><p class="note">Opens my secure scheduling page.</p><hr style="border:0;border-top:1px solid var(--line);margin:28px 0"><h3>Or request a call back</h3>' if CFG["booking_url"] else ""
 write("book.html", head("Book a Free Consultation | Paul Blount, LCSW", "Book a free 15-minute consultation for confidential therapy in California for military, police, dispatchers, fire and EMS.", "/book.html",
     jsonld(business(), crumbs("Book", "/book.html"))) + header("book.html") + f"""
-<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="/">Home</a> › Book</div><h1>Book a free 15-minute consultation</h1>
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › Book</div><h1>Book a free 15-minute consultation</h1>
 <p>Tell me a little about what you're looking for. I'll reach out to find a time. Everything stays private.</p></div></section>
 <section class="s"><div class="wrap two"><div class="card">{embed}
 <form id="request-form" data-to="{e(CFG['email'])}">
@@ -280,7 +317,7 @@ write("privacy.html", head("Privacy & Notices | Paul Blount, LCSW", "Privacy, co
 
 # ---------- 404, sitemap, robots ----------
 write("404.html", head("Page not found | Paul Blount, LCSW", "Page not found.", "/404.html").replace('<meta name="robots" content="index,follow,max-image-preview:large">','<meta name="robots" content="noindex">') + header("404.html") + f"""
-<section class="s"><div class="wrap narrow"><h1>Page not found</h1><p><a href="/">Back to the home page</a> or <a class="btn" href="{BOOK}">book a free consult</a>.</p></div></section>""" + footer())
+<section class="s"><div class="wrap narrow"><h1>Page not found</h1><p><a href="index.html">Back to the home page</a> or <a class="btn" href="{BOOK}">book a free consult</a>.</p></div></section>""" + footer())
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       "".join(f"<url><loc>{CFG['domain']}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>\n" for u, p in pages) + "</urlset>\n")
 write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {CFG['domain']}/sitemap.xml\n")
