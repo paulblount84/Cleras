@@ -20,7 +20,7 @@ OUT = pathlib.Path(__file__).parent
 BOOK = CFG["booking_url"] or "book.html"
 TODAY = datetime.date.today().isoformat()
 
-NAV = [("Home", "index.html"), ("Who I Help", None), ("About", "about.html"), ("FAQ & Fees", "faq.html")]
+NAV = [("Home", "index.html"), ("Who I Help", None), ("Second Opinion", "second-opinion.html"), ("About", "about.html"), ("FAQ & Fees", "faq.html")]
 SPECS = [
     ("military.html", "Military & Veterans", "🎖️", "Active duty, Guard, Reserve, veterans and military families."),
     ("law-enforcement.html", "Police & Law Enforcement", "🛡️", "Officers, deputies, agents and corrections staff."),
@@ -73,7 +73,7 @@ def footer():
 <div><h3>{e(CFG['name'])}</h3><p>{e(CFG['license_line'])}{(' · '+e(lic)) if lic else ''}<br>Telehealth for adults located in {CFG['region']}.</p></div>
 <div><h3>Who I help</h3><ul>{''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h,t,_,_ in SPECS)}</ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:{CFG['phone_tel']}">{e(CFG['phone'])}</a></li><li><a href="mailto:{CFG['email']}">{e(CFG['email'])}</a></li><li><a href="{BOOK}">Book a free consultation</a></li></ul></div>
-<div><h3>Good to know</h3><ul><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ &amp; fees</a></li><li><a href="privacy.html">Privacy &amp; notices</a></li></ul>
+<div><h3>Good to know</h3><ul><li><a href="second-opinion.html">Second opinion</a></li><li><a href="about.html">About</a></li><li><a href="faq.html">FAQ &amp; fees</a></li><li><a href="privacy.html">Privacy &amp; notices</a></li></ul>
 <p class="note">If you are in crisis call or text 988 (Veterans: press 1) or call 911.</p></div>
 </div><div class="wrap note" style="margin-top:28px">© {datetime.date.today().year} {e(CFG['name'])}. Content is educational and not a substitute for treatment.</div></footer>
 <div class="sticky"><a class="btn" href="{BOOK}">Book a Free Consult</a></div>
@@ -226,6 +226,34 @@ write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Respond
 <div class="portrait" role="img" aria-label="Photo of Paul Blount, LCSW (to be added)">Add your professional photo:<br>assets/paul.jpg</div></div></section>
 {cta_band()}""" + footer())
 pages.append(("/about.html", "0.7"))
+
+
+# ---------- SECOND OPINION ----------
+SO_FAQ = [
+ ("Who is a second-opinion consultation for?", "Anyone already in treatment, or who has received a diagnosis or treatment recommendation, and wants an independent, fresh perspective. That includes people who feel stuck, aren't improving, or want to be sure the plan fits them."),
+ ("What do I receive?", "A full written clinical report and a care plan with recommendations. We'll also go over it together so you can ask questions."),
+ ("Does this mean I'm switching therapists?", "No. A second opinion is a one-time consultation. You're free to take the report back to your current provider, use it to explore new options, or continue with me if you choose."),
+ ("How much does it cost?", "The second-opinion consultation, including the full clinical report and care plan, is $750."),
+ ("How do I get started?", "Book a free 15-minute consult. We'll confirm it's a good fit and talk through what information to share."),
+]
+write("second-opinion.html", head("Psychotherapy Second Opinion & Care Plan | Paul Blount, LCSW", "Get an independent second opinion from a California LCSW: a full clinical report and care plan for military, police, dispatchers, fire and EMS. $750.", "/second-opinion.html",
+    jsonld(business(), crumbs("Second Opinion", "/second-opinion.html"), faq_ld(SO_FAQ),
+      {"@context":"https://schema.org","@type":"Service","name":"Psychotherapy second-opinion consultation","provider":{"@type":"Psychotherapist","name":CFG["name"]},"areaServed":{"@type":"State","name":"California"},"description":"Independent clinical review with a full written clinical report and care plan.","offers":{"@type":"Offer","price":"750","priceCurrency":"USD"}})) + header("second-opinion.html") + f"""
+<section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › Second opinion</div>
+<h1>Second-opinion consultation with a full clinical report and care plan</h1>
+<p>Not sure your current treatment is the right fit? Get a clear, independent assessment and a written plan you can act on.</p>
+<div class="cta"><a class="btn" href="{BOOK}">Book a Free Consult</a><a class="btn ghost" href="tel:{CFG['phone_tel']}">Call {e(CFG['phone'])}</a></div></div></section>
+<section class="s"><div class="wrap two"><div>
+<h2>When a second opinion helps</h2>
+<ul class="check"><li>You've been in therapy a while and don't feel you're improving</li><li>You were given a diagnosis and want to be sure it fits</li><li>You're weighing a treatment recommendation or a change in approach</li><li>You want an expert view of how work, trauma or service history is affecting you</li><li>You want a written plan to bring to your therapist, doctor or other provider</li></ul>
+<h2 style="margin-top:1.4em">What you receive</h2>
+<ul class="check"><li>An independent clinical review of your history and current concerns</li><li>A full written clinical report</li><li>A care plan with clear recommendations</li><li>A conversation to walk through it and answer your questions</li></ul>
+<p>Military members, veterans, police officers, 911 dispatchers, firefighters and EMS are all welcome, and so is anyone else who wants a careful second look. Sessions are by secure video for adults located in California.</p></div>
+<aside class="card"><h3>Second-opinion consultation</h3><p style="font-size:2rem;margin:.1em 0"><strong>$750</strong></p><p>Includes full clinical report and care plan.</p><a class="btn" href="{BOOK}">Book Now</a>
+<p class="note" style="margin-top:14px">Start with a free 15-minute consult. See also <a href="faq.html">fees &amp; FAQ</a>.</p></aside></div></section>
+<section class="s alt"><div class="wrap narrow"><h2>Questions</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q,a in SO_FAQ)}</div></section>
+{cta_band("Want a fresh set of eyes on your care?")}""" + footer())
+pages.append(("/second-opinion.html", "0.8"))
 
 # ---------- FAQ ----------
 FAQ = [
