@@ -211,7 +211,7 @@ for fn, p in SP.items():
     pages.append((path, "0.9"))
 
 # ---------- ABOUT ----------
-write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Responders", "Meet Paul Blount, LCSW: 15 years as a clinician, with VA, law enforcement crisis co-response, sheriff's department and paramedic resilience training experience.", "/about.html",
+write("about.html", head(f"About Paul Blount, LCSW | Therapist for First Responders", "Meet Paul Blount, LCSW: 15 years as a clinician, with VA, law enforcement crisis co-response, the LA County Sheriff's Department and paramedic resilience training experience.", "/about.html",
     jsonld(business(), crumbs("About", "/about.html"))) + header("about.html") + f"""
 <section class="hero sm"><div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › About</div><h1>About Paul Blount, LCSW</h1>
 <p>A therapist who gets why you don't just "talk it out."</p></div></section>
